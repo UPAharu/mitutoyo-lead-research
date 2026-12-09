@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142d3a">
+<meta name="description" content="学校LEAD学習プロジェクトによる、ミツトヨと地域のつながりを深める探究活動の記録。測定体験フェスの提案から、集客の入口『ノギチョコ』への発想の転換、実施計画と効果検証までを紹介します。">
+<title>ミツトヨと地域のつながりを深めるには？｜LEAD探究記録</title>
+<style>
+:root{
+ --ink:#18313d;--navy:#142d3a;--navy2:#1d485b;--blue:#287f9d;--teal:#29978c;
+ --orange:#e9824e;--gold:#e8bd62;--purple:#756eaa;--muted:#657982;--line:#dce5e7;
+ --paper:#f4f7f6;--white:#fff;--sky:#eaf4f7;--mint:#e7f3ef;--sand:#fff4df;
+ --peach:#fbece4;--lav:#f0eff8;--shadow:0 16px 42px rgba(20,45,58,.08);--radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.82}
+a{color:var(--blue);text-underline-offset:3px}
+a:hover{opacity:.78}
+button{font:inherit}
+.wrap{width:min(1160px,92vw);margin:auto}
+.topline{background:#0b202b;color:#dce8ec;font-size:.76rem;letter-spacing:.08em}
+.topline .wrap{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0}
+.nav{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-inner{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--navy);font-weight:900;white-space:nowrap;font-size:.9rem}
+.brand-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,var(--blue),var(--teal));display:grid;place-items:center;color:#fff;font-weight:950;font-size:.85rem}
+.navlinks{display:flex;gap:1.05rem;overflow-x:auto;white-space:nowrap;font-size:.78rem;scrollbar-width:none}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{color:var(--muted);text-decoration:none;padding:.45rem 0;font-weight:750}
+.navlinks a:hover{color:var(--blue)}
+.menu-btn{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:.45rem .7rem;color:var(--navy);font-weight:800}
+.hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#112a37 0%,#1b4559 62%,#287f9d 100%);color:#fff;padding:5.1rem 0 4.3rem}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff22;border-radius:50%;pointer-events:none}
+.hero:before{width:620px;height:620px;right:-210px;top:-300px;box-shadow:0 0 0 48px #ffffff0c,0 0 0 105px #ffffff08}
+.hero:after{width:360px;height:360px;left:-210px;bottom:-250px;box-shadow:0 0 0 42px #ffffff0a}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center}
+.eyebrow{display:inline-flex;gap:.55rem;align-items:center;border:1px solid #ffffff55;border-radius:999px;padding:.35rem .8rem;color:#dff4f3;font-size:.75rem;font-weight:850;letter-spacing:.1em}
+.hero h1{font-size:clamp(2.35rem,5.4vw,4.7rem);line-height:1.17;letter-spacing:.01em;margin:1.25rem 0 1rem;max-width:780px}
+.hero p{max-width:710px;color:#d8e7eb;font-size:clamp(.98rem,1.8vw,1.16rem);margin:0}
+.hero .sub{margin-top:1rem;color:#a9d7d2;font-size:.84rem;font-weight:800}
+.hero-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.65rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:850;border-radius:999px;padding:.78rem 1.12rem;background:#fff;color:var(--navy);border:1px solid #fff}
+.btn.ghost{background:transparent;color:#fff;border-color:#ffffff70}
+.hero-art{background:#ffffff12;border:1px solid #ffffff2b;border-radius:28px;padding:1rem;box-shadow:0 20px 45px #071a2433}
+.hero-art svg{display:block;width:100%;height:auto}
+.hero-note{font-size:.73rem;color:#c5d8de;text-align:center;margin:.4rem 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:-1.35rem;position:relative;z-index:2}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1rem 1.2rem;box-shadow:var(--shadow)}
+.stat .label{font-size:.7rem;color:var(--muted);font-weight:850;letter-spacing:.08em}
+.stat strong{display:block;font-size:1.45rem;color:var(--navy);line-height:1.35;margin:.1rem 0}
+.stat p{margin:0;color:var(--muted);font-size:.75rem}
+main{overflow:hidden}
+section{padding:4.2rem 0}
+section.alt{background:#edf3f4}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.1rem;margin-bottom:1.55rem}
+.kicker{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--orange);font-weight:950}
+.section-head h2{margin:.25rem 0 0;color:var(--navy);font-size:clamp(1.6rem,3.2vw,2.35rem);line-height:1.28}
+.section-head p{max-width:490px;margin:0;color:var(--muted);font-size:.88rem}
+.lead{font-size:1.06rem;color:#3d5660}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:0 5px 22px rgba(20,45,58,.035)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.tag{display:inline-flex;align-items:center;border-radius:999px;padding:.24rem .65rem;font-size:.7rem;font-weight:900;letter-spacing:.04em}
+.tag.blue{background:var(--sky);color:#1e6781}.tag.green{background:var(--mint);color:#1c7067}.tag.orange{background:var(--peach);color:#a94d26}.tag.purple{background:var(--lav);color:#5e5798}.tag.gray{background:#edf1f2;color:#52666f}
+.callout{padding:1.2rem 1.35rem;border-radius:18px;background:var(--sand);border:1px solid #f0dfb6}
+.callout strong{color:var(--navy)}.callout p{margin:.25rem 0 0}
+.small,.note{font-size:.78rem;color:var(--muted)}.note{margin:.8rem 0 0}
+.question-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:1rem}
+.question-box{background:var(--navy);color:#fff;border-radius:23px;padding:1.55rem}
+.question-box .q{font-size:clamp(1.25rem,2.3vw,1.8rem);font-weight:950;line-height:1.5;margin:.45rem 0}
+.question-box p{color:#d0e0e5;margin:.4rem 0 0}
+.hyp-box{background:var(--peach);border-radius:23px;padding:1.55rem;border:1px solid #f0d8ca}
+.hyp-box h3{color:var(--navy);margin:.2rem 0 .5rem}.hyp-box p{margin:.2rem 0}
+.fact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.fact{background:#f7fafb;border:1px solid var(--line);border-radius:16px;padding:1rem}
+.fact strong{font-size:1.15rem;color:var(--blue);display:block}.fact span{font-size:.78rem;color:var(--muted)}
+.tool-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.65rem;margin-top:1rem}
+.tool{padding:.95rem .7rem;border-radius:15px;background:#f5f8f9;text-align:center;border:1px solid var(--line)}
+.tool .symbol{font-size:1.55rem}.tool b{display:block;color:var(--navy);font-size:.86rem}.tool span{display:block;font-size:.72rem;color:var(--muted);margin-top:.15rem}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;position:relative}
+.timeline:before{content:"";height:3px;position:absolute;left:8%;right:8%;top:27px;background:#cbd9dd}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:1rem;box-shadow:0 5px 18px rgba(20,45,58,.035)}
+.bubble{position:relative;z-index:1;width:55px;height:55px;display:grid;place-items:center;border-radius:50%;background:var(--blue);color:#fff;font-weight:950;margin:0 auto .8rem;border:5px solid white;box-shadow:0 0 0 1px var(--line)}
+.step:nth-child(2) .bubble{background:var(--teal)}.step:nth-child(3) .bubble{background:var(--orange)}.step:nth-child(4) .bubble{background:var(--purple)}
+.step h3{text-align:center;color:var(--navy);font-size:.98rem;margin:.15rem 0 .5rem}.step p{font-size:.8rem;color:var(--muted);margin:0}.step .mini{text-align:center;font-size:.68rem;font-weight:900;color:var(--blue);letter-spacing:.1em}
+.story-list{display:grid;gap:.75rem}.story-row{display:grid;grid-template-columns:142px 1fr;gap:1rem;padding:1.05rem;border:1px solid var(--line);border-radius:17px;background:#fff}
+.story-label{font-size:.74rem;font-weight:950;color:var(--blue);letter-spacing:.05em}.story-row h3{margin:0 0 .25rem;color:var(--navy);font-size:1rem}.story-row p{margin:0;font-size:.88rem}.story-row .small{margin-top:.4rem}
+.turning{background:linear-gradient(130deg,#fff4df,#fcebe2);border:1px solid #f0ddc8;border-radius:23px;padding:1.4rem;margin-top:1rem}
+.turning .arrowflow{display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr;align-items:center;gap:.45rem;margin-top:1rem}
+.flowbox{background:#fff;border-radius:14px;padding:.9rem .65rem;text-align:center;border:1px solid #eadbc8}.flowbox b{display:block;color:var(--navy);font-size:.9rem}.flowbox span{font-size:.74rem;color:var(--muted)}
+.arrow{font-size:1.3rem;color:var(--orange);font-weight:950;text-align:center}
+.idea-card{border-radius:18px;padding:1.1rem;border:1px solid #00000008;min-height:185px}
+.idea-card:nth-child(1){background:var(--sky)}.idea-card:nth-child(2){background:var(--mint)}.idea-card:nth-child(3){background:var(--sand)}.idea-card:nth-child(4){background:var(--peach)}
+.idea-card .n{font-size:.7rem;font-weight:950;color:var(--blue);letter-spacing:.1em}.idea-card h3{color:var(--navy);font-size:1rem;margin:.4rem 0}.idea-card p{font-size:.82rem;margin:0}.idea-card .benefit{border-top:1px solid #17394a22;padding-top:.6rem;margin-top:.7rem;color:var(--muted);font-size:.75rem;font-weight:800}
+.experience{display:grid;grid-template-columns:repeat(5,1fr);gap:.65rem}
+.node{padding:1rem .8rem;border-radius:17px;background:#fff;border:1px solid var(--line);min-height:172px}
+.node:nth-child(1){background:var(--peach)}.node:nth-child(2){background:var(--sky)}.node:nth-child(3){background:var(--sand)}.node:nth-child(4){background:var(--mint)}.node:nth-child(5){background:var(--lav)}
+.node .count{font-size:.68rem;font-weight:950;color:var(--muted);letter-spacing:.1em}.node h3{color:var(--navy);font-size:.96rem;margin:.35rem 0}.node p{font-size:.78rem;margin:0}.node .time{margin-top:.55rem;font-size:.7rem;color:var(--muted);font-weight:850}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}.why{border:1px solid var(--line);background:#fff;border-radius:16px;padding:1rem}.why strong{display:block;color:var(--navy);font-size:.92rem}.why p{font-size:.8rem;color:var(--muted);margin:.3rem 0 0}
+.phase-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.phase{border-radius:20px;padding:1.35rem;border:1px solid var(--line);background:#fff}.phase.one{background:var(--mint)}.phase.two{background:var(--peach)}
+.phase h3{color:var(--navy);margin:.6rem 0 .35rem}.phase p{margin:.25rem 0;font-size:.88rem}.phase ul{margin:.6rem 0 0;padding-left:1.2rem;font-size:.84rem}
+.table-wrap{overflow-x:auto;border-radius:17px;border:1px solid var(--line);background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.83rem;min-width:600px}
+th,td{padding:.75rem .7rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f2f6f7;color:var(--navy);font-size:.73rem;letter-spacing:.03em}
+td:first-child{font-weight:800;color:var(--navy)}tr:last-child td{border-bottom:0}
+.budget-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:1rem}.cost-total{margin-top:.8rem;background:var(--navy);color:#fff;border-radius:15px;padding:.9rem 1rem;display:flex;align-items:center;justify-content:space-between}.cost-total strong{font-size:1.65rem}
+.bar-list{display:grid;gap:.7rem;margin-top:.9rem}.bar{display:grid;grid-template-columns:120px 1fr 78px;gap:.5rem;align-items:center;font-size:.74rem}.track{height:12px;border-radius:999px;background:#edf2f3;overflow:hidden}.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--teal))}.bar em{font-style:normal;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:14px;background:#fff;padding:.9rem 1rem;margin-top:.7rem}summary{cursor:pointer;font-weight:850;color:var(--navy)}details p{font-size:.85rem;margin:.65rem 0 .1rem}
+.targets{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}.target{background:#ffffff12;border:1px solid #ffffff29;border-radius:16px;padding:1rem;color:#fff}.target strong{display:block;font-size:1.5rem;line-height:1.35;color:#ffe0a4}.target span{font-size:.75rem;color:#d7e7eb}
+.disclosure{border-radius:14px;background:#f0f4f5;padding:.9rem 1rem;font-size:.78rem;color:var(--muted);margin-top:1rem}
+.role-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}.role{border:1px solid var(--line);border-radius:17px;background:#fff;padding:1rem}.role h3{color:var(--navy);margin:.4rem 0;font-size:1rem}.role p{font-size:.79rem;color:var(--muted);margin:0}
+.week-list{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem}.week{background:#fff;border:1px solid var(--line);border-radius:15px;padding:.9rem}.week .w{font-size:.68rem;font-weight:950;color:var(--orange);letter-spacing:.1em}.week b{display:block;color:var(--navy);font-size:.86rem;margin:.25rem 0}.week p{font-size:.75rem;color:var(--muted);margin:0}
+.risk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}.risk{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem}.risk h3{font-size:.94rem;color:var(--navy);margin:0 0 .35rem}.risk p{font-size:.79rem;color:var(--muted);margin:0}
+.conclusion{background:linear-gradient(130deg,#142d3a,#1d5264);color:#fff;border-radius:26px;padding:2rem;position:relative;overflow:hidden}.conclusion:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff24;border-radius:50%;right:-130px;top:-150px;box-shadow:0 0 0 35px #ffffff09,0 0 0 75px #ffffff06}.conclusion>*{position:relative;z-index:1}.conclusion h2{font-size:clamp(1.6rem,3.3vw,2.6rem);line-height:1.35;margin:.55rem 0 .7rem}.conclusion p{max-width:850px;color:#d7e7eb;margin:0}.nextsteps{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.3rem}.nextsteps span{background:#ffffff18;border:1px solid #ffffff35;border-radius:999px;padding:.45rem .75rem;font-size:.74rem;font-weight:800;color:#edf7f8}
+.source-list{padding-left:1.15rem;margin:.5rem 0 1rem}.source-list li{margin:.35rem 0;font-size:.84rem}.fineprint{border-top:1px solid var(--line);padding-top:1rem;margin-top:1rem;color:var(--muted);font-size:.77rem}
+.footer{background:#0c202a;color:#d6e4e8;padding:2.2rem 0;font-size:.8rem}.footer strong{color:#fff}.footer a{color:#bfe5e1}
+.backtop{position:fixed;right:18px;bottom:18px;z-index:8;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;text-decoration:none;color:var(--navy);font-weight:950}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero-art{max-width:520px}.navlinks{gap:.75rem}.role-grid{grid-template-columns:repeat(2,1fr)}.experience{grid-template-columns:repeat(3,1fr)}.week-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.topline .wrap{font-size:.67rem}.nav-inner{min-height:56px}.brand{font-size:.78rem}.navlinks{max-width:62vw;font-size:.7rem}.menu-btn{display:none}.hero{padding:3.4rem 0 3rem}.hero h1{font-size:clamp(2.15rem,11vw,3.4rem)}.stats{grid-template-columns:1fr;gap:.5rem;margin-top:-.9rem}.stat{display:grid;grid-template-columns:115px 1fr;align-items:center;padding:.75rem 1rem}.stat .label{grid-row:span 2}.stat strong{font-size:1.15rem}.stat p{font-size:.72rem}.section-head{display:block}.section-head p{margin-top:.6rem}.question-grid,.grid2,.budget-layout,.phase-grid{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.grid4{grid-template-columns:repeat(2,1fr)}.fact-grid{grid-template-columns:1fr}.tool-grid{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:1fr 1fr}.timeline:before{display:none}.story-row{grid-template-columns:1fr;gap:.35rem}.turning .arrowflow{grid-template-columns:1fr;gap:.25rem}.arrow{transform:rotate(90deg)}.experience{grid-template-columns:1fr 1fr}.node{min-height:145px}.why-grid{grid-template-columns:1fr}.targets{grid-template-columns:1fr 1fr}.role-grid,.risk-grid{grid-template-columns:1fr 1fr}.week-list{grid-template-columns:1fr 1fr}.bar{grid-template-columns:100px 1fr 68px}.conclusion{padding:1.45rem}.panel{padding:1.05rem}section{padding:3.1rem 0}}
+@media(max-width:420px){.navlinks{max-width:54vw}.timeline{grid-template-columns:1fr}.role-grid,.risk-grid,.week-list,.experience{grid-template-columns:1fr}.targets{grid-template-columns:1fr 1fr}.bar{grid-template-columns:90px 1fr 62px;font-size:.68rem}}
+@media print{.nav,.topline,.hero-actions,.backtop{display:none!important}body{background:white}.hero{padding:2rem 0}.hero .wrap{grid-template-columns:1fr}.hero-art{display:none}section{padding:1.5rem 0}.panel,.stat,.step{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="topline"><div class="wrap"><span>学校 LEAD 学習プロジェクト｜探究活動記録</span><span>MITUTOYO × KAWASAKI / 2026</span></div></div>
+<header class="nav">
+ <div class="wrap nav-inner">
+  <a class="brand" href="#top"><span class="brand-mark">測</span><span>ミツトヨと地域のつながりを深めるには？</span></a>
+  <nav class="navlinks" aria-label="ページ内ナビゲーション">
+   <a href="#background">背景・問い</a><a href="#method">調査方法</a><a href="#insight">重要な発見</a><a href="#proposal">ノギチョコ</a><a href="#plan">実施計画</a><a href="#budget">費用</a><a href="#evaluation">効果検証</a><a href="#sources">参考資料</a>
+  </nav>
+ </div>
+</header>
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <span class="eyebrow">LEAD INQUIRY PROJECT · MITUTOYO</span>
+   <h1>ミツトヨと地域の<br>つながりを深めるには？</h1>
+   <p>測定体験フェスの提案から、集客の入口「ノギチョコ」へ。企業との対話を通して課題を捉え直し、地域の人が測定技術に触れるきっかけを考えました。</p>
+   <div class="sub">学校 LEAD 学習プロジェクト ／ 提案先：株式会社ミツトヨ</div>
+   <div class="hero-actions"><a class="btn" href="#method">探究の流れを見る ↓</a><a class="btn ghost" href="#budget">企画の詳細・費用を見る</a></div>
+  </div>
+  <div class="hero-art" aria-label="ノギチョコから測定体験へつなぐ図">
+   <svg viewBox="0 0 520 350" role="img" aria-labelledby="arttitle artdesc">
+    <title id="arttitle">興味から体験・理解へ</title><desc id="artdesc">ノギチョコを入口に、測定体験、学び、既存企画の案内へつなぐイメージ図</desc>
+    <defs><linearGradient id="g1" x1="0" x2="1"><stop stop-color="#e98a57"/><stop offset="1" stop-color="#f2c875"/></linearGradient></defs>
+    <path d="M75 245 C145 85 365 85 445 245" fill="none" stroke="#ffffff48" stroke-width="3" stroke-dasharray="8 9"/>
+    <g transform="translate(35 115)"><rect x="0" y="0" width="118" height="120" rx="23" fill="url(#g1)"/><rect x="15" y="17" width="88" height="85" rx="15" fill="#ffffff24" stroke="#fff" stroke-opacity=".55"/><path d="M28 37h62M28 50h62M28 63h62M28 76h42" stroke="#fff" stroke-width="4" stroke-linecap="round"/><text x="59" y="145" fill="#fff" font-size="15" text-anchor="middle" font-weight="700">ノギチョコ</text></g>
+    <g transform="translate(202 75)"><circle cx="58" cy="58" r="58" fill="#29978c"/><circle cx="58" cy="58" r="41" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 5"/><path d="M35 46h46M35 58h46M35 70h30" stroke="#fff" stroke-width="4" stroke-linecap="round"/><text x="58" y="151" fill="#fff" font-size="15" text-anchor="middle" font-weight="700">測ってみる</text></g>
+    <g transform="translate(370 115)"><rect width="115" height="120" rx="23" fill="#746eaa"/><path d="M28 34h59v51H28z" fill="none" stroke="#fff" stroke-width="3"/><path d="M40 49h35M40 61h35M40 73h22" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text x="57" y="145" fill="#fff" font-size="15" text-anchor="middle" font-weight="700">知る・つながる</text></g>
+    <path d="M160 174h31m-10-9 10 9-10 9M330 174h31m-10-9 10 9-10 9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="260" y="315" fill="#cde4e8" font-size="14" text-anchor="middle" letter-spacing="2">INTEREST → EXPERIENCE → CONNECTION</text>
+   </svg>
+   <p class="hero-note">※企画イメージ。イベント・食品製造・効果検証は未実施です。</p>
+  </div>
+ </div>
+</section>
+<div class="wrap stats" aria-label="ミツトヨの企業情報">
+ <div class="stat"><div class="label">FOUNDED</div><strong>1934年</strong><p>創業</p></div>
+ <div class="stat"><div class="label">PRODUCTS</div><strong>5,500種類以上</strong><p>商品種別（企業研究資料より）</p></div>
+ <div class="stat"><div class="label">GLOBAL NETWORK</div><strong>60か国以上</strong><p>販売展開（企業研究資料より）</p></div>
+</div>
+
+<section id="background">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">01 / BACKGROUND · QUESTION · HYPOTHESIS</div><h2>背景・問い・仮説</h2></div><p>最初に考えたのは、地元にある世界的な企業を、地域の人にもっと身近に感じてもらう方法でした。</p></div>
+  <div class="question-grid">
+   <div class="question-box"><span class="tag" style="background:#ffffff20;color:#fff">探究課題</span><div class="q">「ミツトヨと地域の方々の関係を強化していくための企画を考えよう！」</div><p>地域の人にミツトヨを知ってもらい、測定技術やものづくりに触れる機会を増やすには、どんな接点をつくればよいだろう？</p></div>
+   <div class="hyp-box"><span class="tag orange">当初の問題意識・仮説</span><h3>地元での認知や交流の機会に、まだ広げられる余地があるのでは？</h3><p>ミツトヨは世界で事業を展開する企業ですが、私たちは「地域では会社名や仕事の内容が十分知られていないのではないか」「地域との交流機会をさらに増やせるのではないか」と考えました。</p><p class="small">※知名度が低いという点は、探究開始時の問題意識・仮説です。地域住民全体を対象にした認知度調査の結果ではありません。</p></div>
+  </div>
+  <div class="panel" style="margin-top:1rem">
+   <div class="section-head" style="margin-bottom:.9rem"><div><div class="kicker">COMPANY SNAPSHOT</div><h2 style="font-size:1.35rem">企業研究で分かったこと</h2></div><p>「測る」技術は、製品の品質やものづくりを支えています。</p></div>
+   <div class="fact-grid">
+    <div class="fact"><strong>精密測定機器</strong><span>ノギス・マイクロメータなどを製造・販売</span></div>
+    <div class="fact"><strong>幅広い製品</strong><span>三次元測定機・顕微鏡・画像測定機など</span></div>
+    <div class="fact"><strong>川崎市高津区</strong><span>本社所在地。地域との接点を考える出発点</span></div>
+   </div>
+   <div class="tool-grid">
+    <div class="tool"><div class="symbol">📏</div><b>ノギス</b><span>長さ・外径・内径</span></div>
+    <div class="tool"><div class="symbol">🔧</div><b>マイクロメータ</b><span>厚さ・外径など</span></div>
+    <div class="tool"><div class="symbol">📐</div><b>三次元測定機</b><span>立体形状を測る</span></div>
+    <div class="tool"><div class="symbol">🔬</div><b>測定顕微鏡</b><span>細部を観察・測定</span></div>
+    <div class="tool"><div class="symbol">🖥️</div><b>画像測定機</b><span>画像から寸法を測る</span></div>
+   </div>
+   <p class="note">企業情報の数値は、学校の企業研究資料およびミツトヨ公式情報をもとに整理。公式サイト確認日：2026年12月4日。</p>
+  </div>
+ </div>
+</section>
+
+<section id="method" class="alt">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">02 / RESEARCH METHOD</div><h2>調査・企画検討の方法</h2></div><p>企業・製品情報を調べ、最初の企画を企業担当者に提案。対話で得た課題をもとに、集客の仕組みを再検討しました。</p></div>
+  <div class="timeline">
+   <article class="step"><div class="bubble">01</div><div class="mini">RESEARCH</div><h3>企業・製品を調べる</h3><p>事業内容、測定機器、川崎とのつながり、既存の体験・発信を調査。</p></article>
+   <article class="step"><div class="bubble">02</div><div class="mini">FIRST IDEA</div><h3>フェス案を考える</h3><p>測定体験・工場や研究施設の見学・工作教室・博物館見学を組み合わせる。</p></article>
+   <article class="step"><div class="bubble">03</div><div class="mini">DIALOGUE</div><h3>企業の方に提案・対話</h3><p>最初の企画を伝え、既存の取り組みや運営上の課題について話を聞く。</p></article>
+   <article class="step"><div class="bubble">04</div><div class="mini">IMPROVE</div><h3>企画を見直す</h3><p>集客の入口が必要だと考え、ノギチョコを組み合わせる案へ発展。</p></article>
+  </div>
+  <div class="story-list" style="margin-top:1rem">
+   <article class="story-row"><div class="story-label">調査 01<br>企業・製品研究</div><div><h3>ミツトヨは何をしている会社か</h3><p>ノギスやマイクロメータなどの測定機器、精密測定が製品品質を支える役割、川崎市内の本社・拠点や公開されている体験活動を調べました。</p></div></article>
+   <article class="story-row"><div class="story-label">調査 02<br>最初の企画案</div><div><h3>ミツトヨものづくり・測定体験フェス</h3><p>ノギス・マイクロメータを使った測定体験、工場・研究施設見学、子ども向け工作教室、ものづくり博物館の見学を組み合わせる案を考えました。</p></div></article>
+   <article class="story-row"><div class="story-label">調査 03<br>企業との対話</div><div><h3>同様の企画はあるが、参加者が集まりにくい</h3><p>企業担当者との対話で、測定体験などの取り組みはすでにある一方、そこに参加する人が集まりにくいという課題を伺いました。この話をきっかけに、企画の方向性を見直しました。</p><p class="small">※学校チームが企業担当者との対話で得た情報です。公開資料による統計調査ではありません。</p></div></article>
+  </div>
+ </div>
+</section>
+
+<section id="insight">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">03 / MOST IMPORTANT INSIGHT</div><h2>もっとも重要な発見</h2></div><p>新しいイベントを増やすことだけでなく、既存の企画に「参加したくなるきっかけ」をつくる視点が生まれました。</p></div>
+  <div class="turning">
+   <span class="tag orange">探究の転換点</span>
+   <h3 style="font-size:1.4rem;color:var(--navy);margin:.55rem 0">イベントの数ではなく、参加の入口に着目</h3>
+   <div class="arrowflow">
+    <div class="flowbox"><b>当初の提案</b><span>測定体験フェスを開いて、交流の機会を増やす</span></div>
+    <div class="arrow">→</div>
+    <div class="flowbox"><b>対話で見えた課題</b><span>同様の企画はあるが、参加者が集まりにくい</span></div>
+    <div class="arrow">→</div>
+    <div class="flowbox"><b>企画への反映</b><span>興味を引く「入口」をつくり、既存体験へつなぐ</span></div>
+   </div>
+  </div>
+  <div class="grid2" style="margin-top:1rem">
+   <div class="panel"><span class="tag blue">最初に考えたこと</span><h3 style="color:var(--navy);margin:.5rem 0">体験の機会を増やす</h3><p>実際に測ることで精密測定の大切さや楽しさを知ってもらう。子どもが理科・ものづくりに興味を持ち、社員と地域の人が話す機会も増えると考えました。</p></div>
+   <div class="panel"><span class="tag orange">対話の後に考えたこと</span><h3 style="color:var(--navy);margin:.5rem 0">体験に来てもらう入口をつくる</h3><p>すでにある取り組みに足を運んでもらうため、まず興味を持ち、立ち寄り、短い体験に進む流れを設計することが大切だと考えました。</p></div>
+  </div>
+  <div class="conclusion" style="margin-top:1rem">
+   <div class="kicker" style="color:var(--gold)">KEY TAKEAWAY</div>
+   <h2>「イベントを考える」から<br>「参加したくなる入口を考える」へ。</h2>
+   <p>企業との対話を通して、解決する課題の見方を変えたことが、今回の探究で最も重要な発見です。</p>
+  </div>
+ </div>
+</section>
+
+<section id="proposal" class="alt">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">04 / PROPOSAL</div><h2>考案した企画｜ノギチョコ・プロジェクト</h2></div><p>ノギチョコは販売そのものが目的ではなく、測定体験やミツトヨの活動を知ってもらうための「入口」です。</p></div>
+  <div class="grid2">
+   <div class="panel"><span class="tag orange">企画コンセプト</span><h3 style="font-size:1.3rem;color:var(--navy);margin:.5rem 0">「測る？面白そう！」を引き出す</h3><p>ノギスをモチーフにしたチョコレートやパッケージの模型を展示し、子どもや家族の興味を引く。そこから測定体験へ誘導し、測定技術やミツトヨを知るきっかけにします。</p><p class="small">初期案ではチョコの配布・販売も検討しましたが、詳細提案では食品を扱わない模型・紙パッケージ見本から試す段階方式に整理しました。</p></div>
+   <div class="panel"><span class="tag green">なぜチョコレート？</span><h3 style="color:var(--navy);margin:.5rem 0">親しみやすさで、会話のきっかけをつくる</h3><p>測定機器は専門的に見えることがあります。身近なお菓子のモチーフを使えば、「これ何だろう？」という興味から、測ることや会社の話へ自然につなげられるのではないかと考えました。</p><p class="small">※チョコレートによる集客効果は、まだ実測していない仮説です。</p></div>
+  </div>
+  <div class="panel" style="margin-top:1rem">
+   <div class="section-head" style="margin-bottom:1rem"><div><div class="kicker">USER JOURNEY</div><h2 style="font-size:1.35rem">参加者の体験フロー</h2></div><p>1人あたり約3〜5分を想定した短い体験です。</p></div>
+   <div class="experience">
+    <div class="node"><div class="count">STEP 01</div><h3>興味を引く</h3><p>ノギチョコの模型やパッケージ見本を展示。「これ何？」と立ち止まるきっかけに。</p><div class="time">数十秒</div></div>
+    <div class="node"><div class="count">STEP 02</div><h3>測ってみる</h3><p>ノギスなどで、えんぴつ・硬貨・名刺など身近なものの寸法を測る。</p><div class="time">約2〜3分</div></div>
+    <div class="node"><div class="count">STEP 03</div><h3>学ぶ</h3><p>ミニクイズや説明カードで、なぜ正確に測ることが必要なのかを知る。</p><div class="time">約1分</div></div>
+    <div class="node"><div class="count">STEP 04</div><h3>つなげる</h3><p>QRから公式情報や、実際に案内可能な既存イベント・体験学習へ。</p><div class="time">数十秒</div></div>
+    <div class="node"><div class="count">STEP 05</div><h3>検証する</h3><p>参加人数・理解度・QRアクセスなどを記録し、次の改善に活用。</p><div class="time">運営側で集計</div></div>
+   </div>
+  </div>
+  <div class="section-head" style="margin-top:2rem"><div><div class="kicker">DESIGN PRINCIPLES</div><h2 style="font-size:1.35rem">企画で大切にした3つのこと</h2></div></div>
+  <div class="why-grid">
+   <div class="why"><strong>01｜チョコを目的にしない</strong><p>チョコを売ることより、測定体験や会社を知るきっかけとして活用する。</p></div>
+   <div class="why"><strong>02｜既存の取り組みにつなぐ</strong><p>新しいイベントを増やすだけでなく、すでにあるイベントや体験学習への参加を促す。</p></div>
+   <div class="why"><strong>03｜効果を数字で確かめる</strong><p>立ち寄り数・参加率・理解度・QRアクセスなどを記録し、継続や改善を判断する。</p></div>
+  </div>
+  <div class="callout" style="margin-top:1rem"><strong>キャラクター・ロゴの取り扱い</strong><p>公式キャラクター「ノギスちゃん」の画像・名称やミツトヨのロゴは、使用条件の確認と許可が必要です。許可前は公式素材を掲載・加工しない前提です。</p></div>
+ </div>
+</section>
+
+<section id="related">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">RELATED IDEA</div><h2>関連する発展案｜はかる！ワクワク体験フェスタ</h2></div><p>測定体験を地域の人に届けるイベント案も、別の発展方向として検討しました。</p></div>
+  <div class="grid4">
+   <article class="idea-card"><div class="n">BOOTH 01</div><h3>はかる道場</h3><p>ノギス・マイクロメータで、身近なものの長さや厚さを測る。</p><div class="benefit">測定体験</div></article>
+   <article class="idea-card"><div class="n">BOOTH 02</div><h3>1mmを見つけろ！</h3><p>見た目が似ているサンプルを比べ、わずかな違いを見つける。</p><div class="benefit">ミッション</div></article>
+   <article class="idea-card"><div class="n">BOOTH 03</div><h3>見えない違い発見</h3><p>拡大映像や測定デモで、目では分からない精密さを体感する。</p><div class="benefit">デモ・展示</div></article>
+   <article class="idea-card"><div class="n">BOOTH 04</div><h3>ミツトヨ発見クイズ</h3><p>ものづくりを支える測定技術や会社の役割をクイズで知る。</p><div class="benefit">クイズ</div></article>
+  </div>
+  <div class="panel" style="margin-top:1rem">
+   <h3 style="margin:.1rem 0 .8rem;color:var(--navy)">段階的な展開イメージ</h3>
+   <div class="phase-grid">
+    <div class="phase one"><span class="tag green">第1段階</span><h3>1施設でトライアル</h3><p>4つの体験ブースとミッションカードを中心に、半日〜1日程度の小規模開催を想定。人気ブース、所要時間、理解度、運営導線を確認します。</p></div>
+    <div class="phase two"><span class="tag orange">第2段階・将来案</span><h3>とどろきアリーナなどで大型化を検討</h3><p>体験ブースに大型展示・測定ライブ・親子ワークショップを加える案。会場利用、日程、運営体制は施設側との確認が必要です。</p></div>
+   </div>
+   <p class="note">この発展案は企画のたたき台です。開催場所・日程・規模・協力先は確定していません。</p>
+  </div>
+ </div>
+</section>
+
+<section id="plan" class="alt">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">05 / IMPLEMENTATION PLAN</div><h2>実施方法｜小さく試してから考える</h2></div><p>初期費用とリスクを抑えるため、最初は食品を扱わない模型版で反応を確認する段階方式です。</p></div>
+  <div class="phase-grid">
+   <article class="phase one"><span class="tag green">PHASE 1｜模型版の試験</span><h3>食品を使わず、反応を確認する</h3><p>ノギチョコの模型・紙パッケージ見本を展示し、測定体験・クイズ・QR案内を組み合わせます。</p><ul><li>模型・パッケージ見本の展示</li><li>ノギスで身近なものを測る体験</li><li>「予想と実測」を比べるミニクイズ</li><li>参加者アンケート・QRアクセスの確認</li></ul></article>
+   <article class="phase two"><span class="tag orange">PHASE 2｜結果を見て検討</span><h3>食品サンプル化・本格実施</h3><p>模型版の反応や実施条件を確認したうえで、食品製造事業者との連携を検討します。</p><ul><li>チョコレート用の型・デザインの確認</li><li>試作・製造ロット・単価の見積もり</li><li>包装・配送・保管の確認</li><li>食品表示・衛生・アレルゲン対応</li></ul></article>
+  </div>
+  <div class="callout" style="margin-top:1rem"><strong>実施に必要な確認</strong><p>イベント会場への出展、博物館・施設の利用、測定器の貸与、キャラクターやロゴの使用は決定していません。ミツトヨ・会場主催者などの確認と許可を得てから進めます。</p></div>
+  <div class="section-head" style="margin-top:2rem"><div><div class="kicker">TRIAL CONTENT</div><h2 style="font-size:1.35rem">試験で優先する体験内容</h2></div><p>実現性・費用・子どもへの訴求力・ミツトヨへの効果をもとに、企画提案書で整理した位置づけです。</p></div>
+  <div class="table-wrap"><table><thead><tr><th>企画案</th><th>実現性</th><th>費用</th><th>子どもへの訴求</th><th>位置づけ</th></tr></thead><tbody>
+   <tr><td>ノギチョコ模型・パッケージ展示</td><td>高</td><td>低</td><td>高</td><td><span class="tag green">最優先</span></td></tr>
+   <tr><td>ノギスで身近なものを測る体験</td><td>高</td><td>低</td><td>高</td><td><span class="tag green">最優先</span></td></tr>
+   <tr><td>測定クイズ・予想と実測の比較</td><td>高</td><td>低</td><td>高</td><td><span class="tag blue">第2優先</span></td></tr>
+   <tr><td>測定体験カード・小冊子</td><td>中</td><td>中</td><td>中</td><td><span class="tag gray">第3優先</span></td></tr>
+   <tr><td>チョコレート製作体験</td><td>低（食品業者との連携が必要）</td><td>高</td><td>非常に高い</td><td><span class="tag orange">将来検討</span></td></tr>
+  </tbody></table></div>
+  <p class="note">上記は企画段階での相対評価であり、実施結果や第三者による評価ではありません。</p>
+ </div>
+</section>
+
+<section id="budget">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">06 / COST PLAN</div><h2>費用計画｜模型版の試験実施</h2></div><p>ポスターには載せない詳細情報として、企画提案書に記載した計画費用と算出上の注意をまとめています。</p></div>
+  <div class="budget-layout">
+   <div class="panel">
+    <span class="tag blue">第1段階・計画値</span><h3 style="color:var(--navy);margin:.6rem 0 .8rem">模型版の費用内訳</h3>
+    <div class="table-wrap" style="border:0"><table style="min-width:0"><thead><tr><th>費目</th><th>数量・内容</th><th>金額（税込）</th></tr></thead><tbody>
+     <tr><td>模型・造形材料</td><td>粘土・紙粘土・塗料など</td><td>10,000円</td></tr>
+     <tr><td>紙パッケージ見本</td><td>約30個分</td><td>8,000円</td></tr>
+     <tr><td>説明パネル</td><td>A2・2枚、出力・加工</td><td>12,000円</td></tr>
+     <tr><td>カード・記録・アンケート</td><td>各約100部</td><td>5,000円</td></tr>
+     <tr><td>学習用ノギス</td><td>レプリカ2本の参考額</td><td>5,000円</td></tr>
+     <tr><td>QR案内板・消耗品</td><td>一式</td><td>2,000円</td></tr>
+     <tr><td>予備費</td><td>約10%を想定</td><td>4,000円</td></tr>
+    </tbody></table></div>
+    <div class="cost-total"><span>合計（計画値）</span><strong>46,000円</strong></div>
+    <p class="note">正式な見積もりは取得していません。公開価格に基づく参考値と、仮定に基づく計画値を組み合わせた概算です。</p>
+   </div>
+   <div class="panel">
+    <h3 style="color:var(--navy);margin:.1rem 0 .3rem">費用の見える化</h3><p class="small">費目ごとの計画額（最大額12,000円を基準）</p>
+    <div class="bar-list">
+     <div class="bar"><span>説明パネル</span><div class="track"><div class="fill" style="width:100%"></div></div><em>12,000円</em></div>
+     <div class="bar"><span>模型材料</span><div class="track"><div class="fill" style="width:83.3%"></div></div><em>10,000円</em></div>
+     <div class="bar"><span>パッケージ</span><div class="track"><div class="fill" style="width:66.7%"></div></div><em>8,000円</em></div>
+     <div class="bar"><span>カード類</span><div class="track"><div class="fill" style="width:41.7%"></div></div><em>5,000円</em></div>
+     <div class="bar"><span>学習用ノギス</span><div class="track"><div class="fill" style="width:41.7%"></div></div><em>5,000円</em></div>
+     <div class="bar"><span>予備費</span><div class="track"><div class="fill" style="width:33.3%"></div></div><em>4,000円</em></div>
+     <div class="bar"><span>QR・消耗品</span><div class="track"><div class="fill" style="width:16.7%"></div></div><em>2,000円</em></div>
+    </div>
+    <div class="callout" style="margin-top:1rem"><strong>費用対効果の試算例</strong><p>計画費46,000円で100人が参加した場合、単純計算では1人あたり460円です。実際の参加人数や追加費用によって変わります。</p></div>
+   </div>
+  </div>
+  <details><summary>第2段階（食品サンプル化）で追加確認が必要な費用</summary><p>オリジナル金型、試作開発、チョコレート製造、個包装・表示ラベル、検品・包装作業、配送・保管、食品衛生管理などが必要になる可能性があります。企画提案書で参照した価格例は一般事業者の情報であり、今回のノギチョコの見積もりではありません。形状・重量・製造ロットによって条件が異なるため、正式な見積もりが必要です。</p></details>
+  <details><summary>費用計画に含めていないもの・注意点</summary><p>ミツトヨの測定器や会場を無償で借りられるかは未確認です。無償利用を前提に確定していないため、貸与・会場利用の条件を確認し、必要に応じて費用を見直す必要があります。</p></details>
+ </div>
+</section>
+
+<section id="evaluation" class="alt">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">07 / EVALUATION</div><h2>効果検証｜どう確かめる？</h2></div><p>感想だけで判断せず、参加者の動きや理解度を記録し、改善につなげるための指標を設定します。</p></div>
+  <div class="panel" style="background:var(--navy2);border:0">
+   <div class="targets">
+    <div class="target"><strong>10%以上</strong><span>ブース前の立ち寄り率</span></div>
+    <div class="target"><strong>40人/日</strong><span>測定体験の参加人数</span></div>
+    <div class="target"><strong>30%以上</strong><span>立ち寄り者の参加率</span></div>
+    <div class="target"><strong>60%以上</strong><span>ミニクイズ正答率</span></div>
+    <div class="target"><strong>50以上</strong><span>QRアクセス数</span></div>
+    <div class="target"><strong>5件以上</strong><span>既存企画への案内・誘導数</span></div>
+   </div>
+   <div class="disclosure" style="background:#ffffff17;color:#e0ebee">数値は企画提案書に記載した初回試験の仮目標です。実施済みの結果・過去実績ではありません。実施前に関係者と調整します。</div>
+  </div>
+  <div class="panel" style="margin-top:1rem">
+   <h3 style="color:var(--navy);margin:.1rem 0 .8rem">指標・測定方法・確認したいこと</h3>
+   <div class="table-wrap"><table><thead><tr><th>指標</th><th>測定方法</th><th>確認できること</th></tr></thead><tbody>
+    <tr><td>通過人数・立ち寄り人数</td><td>カウンターで人数を記録</td><td>展示が関心を引けたか</td></tr>
+    <tr><td>測定体験の参加人数</td><td>記録シートに人数を記入</td><td>実際に体験へ進んだ人数</td></tr>
+    <tr><td>参加率</td><td>参加人数 ÷ 立ち寄り人数</td><td>興味を持った人が参加した割合</td></tr>
+    <tr><td>理解度</td><td>ミニクイズの正答率</td><td>測る意味や技術を理解できたか</td></tr>
+    <tr><td>認知・関心の変化</td><td>体験前後の簡単な質問</td><td>ミツトヨへの認知・興味が変化したか</td></tr>
+    <tr><td>QRアクセス数</td><td>QRリンクのアクセス数を確認</td><td>公式情報や案内に進んだか</td></tr>
+    <tr><td>既存企画への誘導数</td><td>案内数・申込数を記録</td><td>次のイベント参加につながったか</td></tr>
+   </tbody></table></div>
+  </div>
+  <div class="callout" style="margin-top:1rem"><strong>試験後の判断</strong><p>結果をまとめて報告し、①継続 ②改善して再試験 ③中止、のいずれにするかをミツトヨと相談します。誘導の有無による違いも、可能な範囲で比較する計画です。</p></div>
+ </div>
+</section>
+
+<section id="operation">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">08 / OPERATION</div><h2>運営・役割分担</h2></div><p>生徒チームが主体となって準備・運営・集計を行い、技術面・会場面は関係者と確認する想定です。</p></div>
+  <div class="role-grid">
+   <div class="role"><span class="tag blue">企業</span><h3>ミツトヨ</h3><p>企画の実現可能性確認、測定内容への技術助言、測定器貸与の可否、キャラクター・ロゴの使用条件確認。</p></div>
+   <div class="role"><span class="tag green">学校</span><h3>LEAD学習チーム</h3><p>企画立案、模型・説明物の制作、運営準備、受付・体験補助、アンケート集計、結果報告。</p></div>
+   <div class="role"><span class="tag orange">会場</span><h3>イベント主催者・施設</h3><p>会場スペースや利用条件、来場者導線、安全上のルール、告知方法の確認。</p></div>
+   <div class="role"><span class="tag purple">将来連携</span><h3>食品製造事業者など</h3><p>食品化を検討する段階で、製造・包装・衛生管理・表示・見積もりなどを相談。</p></div>
+  </div>
+  <div class="section-head" style="margin-top:2rem"><div><div class="kicker">8-WEEK PLAN</div><h2 style="font-size:1.35rem">実施までの8週間案</h2></div><p>初回相談を起点とした計画例です。実際の日程は承認やイベント日程によって前後します。</p></div>
+  <div class="week-list">
+   <div class="week"><div class="w">WEEK 01</div><b>初回相談・条件確認</b><p>キャラクターやロゴの使用条件、会場条件、実現可能性を確認。</p></div>
+   <div class="week"><div class="w">WEEK 02</div><b>会場・道具の調整</b><p>測定器貸与条件、実施枠、会場の安全ルールを確認。</p></div>
+   <div class="week"><div class="w">WEEK 03</div><b>模型・案内物の制作</b><p>模型、紙パッケージ見本、説明パネル、カードを制作。</p></div>
+   <div class="week"><div class="w">WEEK 04</div><b>指導・リハーサル</b><p>測定器の扱い方を確認し、当日の流れを練習。</p></div>
+   <div class="week"><div class="w">WEEK 05</div><b>試験実施</b><p>既存イベント会場などで体験を実施し、記録を回収。</p></div>
+   <div class="week"><div class="w">WEEK 06</div><b>集計・分析</b><p>参加率、理解度、QRアクセスなどを集計。</p></div>
+   <div class="week"><div class="w">WEEK 07</div><b>振り返り・改善</b><p>ミツトヨ担当者と結果を確認し、改善点を整理。</p></div>
+   <div class="week"><div class="w">WEEK 08</div><b>次段階を判断</b><p>食品サンプル化などの次の段階に進むか検討。</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="risks" class="alt">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">09 / RISKS & CHECKPOINTS</div><h2>実現に向けて解決する課題</h2></div><p>実施を急ぐのではなく、未確認事項を整理し、許可や安全面を確かめながら進めます。</p></div>
+  <div class="risk-grid">
+   <div class="risk"><h3>キャラクター・ロゴの使用</h3><p>「ノギスちゃん」の画像・名称やミツトヨのロゴは、利用条件を確認し許可を得てから使う。許可前は公式素材を使用しない。</p></div>
+   <div class="risk"><h3>食品衛生・アレルゲン</h3><p>第1段階では食品を扱わない。食品化する場合は、原材料・アレルゲン表示、衛生管理、保管、包装を専門業者と確認する。</p></div>
+   <div class="risk"><h3>金型・製造ロット</h3><p>専用金型や最低ロットで費用が変わる可能性がある。模型版の反応を見てから見積もりを取る。</p></div>
+   <div class="risk"><h3>測定器の破損・事故</h3><p>扱い方の指導を受けたうえでスタッフが介助する。小学生は保護者同伴・スタッフ付き添いを想定する。</p></div>
+   <div class="risk"><h3>参加者が集まらない</h3><p>立ち寄り率や参加率を測定し、結果が低ければ展示・案内方法、会場や日程を見直す。</p></div>
+   <div class="risk"><h3>会場・実施許可</h3><p>既存イベントへの出展、博物館や施設の利用は未確定。主催者・ミツトヨ担当者の承認を得てから行う。</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="future">
+ <div class="wrap">
+  <div class="conclusion">
+   <div class="kicker" style="color:var(--gold)">CONCLUSION / NEXT STEP</div>
+   <h2>ノギチョコを入口に、<br>「測る楽しさ」とミツトヨを知る機会を地域へ。</h2>
+   <p>最初は測定体験フェスを提案しましたが、企業との対話を通して既存企画の集客課題を知りました。そこで、チョコレートで興味を引き、測定体験や会社の情報へつなぐノギチョコを考えました。企画はまだ提案段階ですが、まずは模型版で小さく試し、結果を数値で確かめて改善していくことを目指します。</p>
+   <div class="nextsteps"><span>01｜地域のニーズを調べる</span><span>02｜使用許可・会場・安全条件を確認</span><span>03｜模型版で小規模に試す</span><span>04｜結果を分析して改善</span></div>
+  </div>
+  <div class="grid2" style="margin-top:1rem">
+   <div class="panel"><span class="tag blue">次に調べたいこと</span><h3 style="color:var(--navy);margin:.5rem 0">地域の人は何を求めている？</h3><p>地域の人がミツトヨをどの程度知っているか、どんな体験なら参加したいか、どの場所・時間帯なら参加しやすいかをアンケートなどで確かめる必要があります。</p></div>
+   <div class="panel"><span class="tag green">次に確かめたいこと</span><h3 style="color:var(--navy);margin:.5rem 0">ノギチョコは参加につながる？</h3><p>模型展示や測定体験、QR案内を組み合わせたときに、立ち寄り・参加・理解・次の案内へのアクセスがどう変わるかを確かめたいです。</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="sources" class="alt">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">SOURCES & NOTES</div><h2>参考資料・情報の位置づけ</h2></div><p>公開情報、学校チームの調査資料、企業との対話で得た情報、企画上の仮説・計画値を区別しています。</p></div>
+  <div class="panel">
+   <h3 style="color:var(--navy);margin:.1rem 0">企業情報・関連する公開情報</h3>
+   <ul class="source-list">
+    <li>株式会社ミツトヨ「<a href="https://www.mitutoyo.co.jp/index.php/corporate/outline" target="_blank" rel="noopener">会社概要</a>」</li>
+    <li>株式会社ミツトヨ「<a href="https://www.mitutoyo.co.jp/corporate/" target="_blank" rel="noopener">コーポレート情報</a>」</li>
+    <li>株式会社ミツトヨ「<a href="https://www.mitutoyo.co.jp/corporate/network/japan/head-office/" target="_blank" rel="noopener">本社・国内拠点</a>」</li>
+    <li>株式会社ミツトヨ「<a href="https://www.mitutoyo.co.jp/index.php/exhibitions-and-events/museum" target="_blank" rel="noopener">ミツトヨ測定博物館</a>」</li>
+    <li>株式会社ミツトヨ「<a href="https://www.mitutoyo.co.jp/exhibitions-and-events/m3-solution-centers/" target="_blank" rel="noopener">M3 Solution Center</a>」</li>
+    <li>株式会社ミツトヨ「<a href="https://www.mitutoyo.co.jp/news/2026-07-03/" target="_blank" rel="noopener">サイエンスかながわ2026の案内</a>」</li>
+    <li>学研キッズネット「<a href="https://kids.gakken.co.jp/kagaku/kagaku110/measure240701/" target="_blank" rel="noopener">1mmよりも短い長さはどうやってはかるの？</a>」</li>
+    <li>学研・ミツトヨ「<a href="https://prtimes.jp/main/html/rd/p/000000867.000060318.html" target="_blank" rel="noopener">子ども向け『はかる』コンテンツ公開のお知らせ</a>」</li>
+   </ul>
+   <h3 style="color:var(--navy);margin:1.25rem 0 .4rem">学校LEAD学習チームの資料</h3>
+   <ul class="source-list">
+    <li>「ミツトヨ②」企業研究・初期企画スライド（2026年11月）</li>
+    <li>「ノギチョコ企画提案書」（2026年10月）</li>
+    <li>「ミツトヨ はかる！ワクワク体験フェスタ 企画案」（2026年11月）</li>
+    <li>「LEADポスター発表マニュアル」（2026年12月）</li>
+   </ul>
+   <div class="fineprint"><strong>このページの位置づけ：</strong>学校のLEAD探究活動の内容を紹介するために、学習チームの資料をもとに作成したものです。株式会社ミツトヨの公式サイトではありません。企画は提案段階であり、採用・実施決定、キャラクター等の使用許可、食品製造、正式見積もり、認知度調査、試験結果を示すものではありません。認知度に関する問題意識は当初の仮説として記載しています。企業情報の数値はミツトヨ公式サイトで2026年12月9日に再確認しました（創業1934年・商品種別5,500以上・販売展開国60以上）。</div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="footer"><div class="wrap"><strong>学校 LEAD 学習プロジェクト｜ミツトヨと地域をつなぐ企画提案</strong><br>探究課題：ミツトヨと地域の方々の関係を強化していくための企画を考える。<br><span style="opacity:.78">本ページは学習・発表用に作成したもので、株式会社ミツトヨの公式サイトではありません。</span></div></footer>
+<a class="backtop" href="#top" aria-label="ページ上部へ戻る">↑</a>
+</body>
+</html>
